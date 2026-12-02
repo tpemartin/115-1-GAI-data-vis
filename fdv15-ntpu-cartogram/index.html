@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="利用 OpenStreetMap 建築圖徵、校園學生人數及 AI，完成非連續變形地圖。">
+  <title>從建築輪廓到學生人數變形地圖</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b2b;--muted:#526566;--accent:#176e67;--line:#dce6e3;--panel:#f0f6f4;--paper:#fff;--max:1080px}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper);line-height:1.75;font-size:16px}a{color:var(--accent);text-underline-offset:.2em}button,summary{font:inherit}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #398e84;outline-offset:3px}
+    .wrap{max-width:var(--max);margin:auto;padding:0 28px}.top{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;padding-bottom:18px}.course{font-size:14px;font-weight:750;letter-spacing:.08em;color:var(--accent)}.navlinks{display:flex;gap:20px;font-size:14px}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{text-decoration:underline}
+    .hero{padding:62px 0 40px}.eyebrow{font-size:14px;color:var(--accent);font-weight:750;letter-spacing:.1em;margin:0 0 10px}.hero h1{font-size:clamp(2.15rem,4.7vw,3.9rem);line-height:1.18;letter-spacing:-.045em;margin:0;max-width:900px}.lead{max-width:780px;color:var(--muted);font-size:1.15rem;margin:20px 0 0}.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}.facts span{font-size:15px;color:var(--muted)}.facts strong{font-size:21px;color:var(--ink);margin-right:6px}.figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}.figure img{display:block;width:100%;height:auto}.figure figcaption{padding:13px 20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+    main section{scroll-margin-top:20px;margin:58px 0}.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:13px}.section-tag{font-size:13px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:.08em}h2{font-size:1.8rem;line-height:1.35;margin:0;letter-spacing:-.015em}h3{font-size:1.15rem;line-height:1.45;margin:0 0 8px}p{margin:.5em 0 1em}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.lesson{border-top:3px solid var(--accent);background:var(--panel);padding:23px 25px;border-radius:0 0 12px 12px}.lesson p{color:var(--muted)}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:20px 0 24px}.flow span{border:1px solid var(--line);border-radius:6px;padding:6px 11px;background:white;font-size:14px;font-weight:600}.flow i{font-style:normal;color:var(--accent)}
+    details.prompt{border:1px solid var(--line);border-radius:10px;margin-top:14px;background:white;overflow:hidden}details.prompt summary{cursor:pointer;list-style:none;padding:15px 19px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--accent)}details.prompt summary::-webkit-details-marker{display:none}.chev{display:inline-flex;width:21px;height:21px;align-items:center;justify-content:center}.chev:before{content:'+';font-size:20px;line-height:1}details[open] .chev:before{content:'−'}.prompt-body{padding:0 19px 18px}.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;line-height:1.75;color:var(--ink);border-top:1px solid var(--line);padding:14px 0;margin:0}.copy{border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:white;padding:7px 14px;font-size:14px;font-weight:650;cursor:pointer}.copy:hover{background:#125b56}.copy-status{margin-left:10px;font-size:14px;color:var(--muted)}
+    .formula{margin:22px 0;padding:20px 25px;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0}.formula strong{font-size:1.1rem}.equation{font-size:clamp(1rem,2.3vw,1.45rem);font-weight:700;letter-spacing:.01em;margin:9px 0;color:var(--accent)}.table-box{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:12px 16px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}thead th{background:var(--panel);font-size:14px;color:var(--muted);font-weight:700}tbody tr:last-child td{border-bottom:0}tbody tr.total td{background:#eaf3f0;font-weight:750}.swatch{width:11px;height:11px;display:inline-block;border-radius:2px;margin-right:10px;vertical-align:1px}.note{font-size:14px;color:var(--muted);margin:12px 0 0}.downloads{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.downloads a{display:inline-block;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-weight:650;background:white}.downloads a:hover{background:var(--panel)}footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:14px}footer p{margin:0 0 8px}.sources{display:flex;flex-wrap:wrap;gap:8px 18px}.label{color:var(--muted);font-size:14px}
+    @media(max-width:680px){.wrap{padding:0 18px}.hero{padding:40px 0 26px}.navlinks{gap:12px}.navlinks a:first-child{display:none}.grid{grid-template-columns:1fr}.facts{gap:12px 20px}.section-head{display:block}.section-tag{display:block;margin-bottom:4px}main section{margin:40px 0}.lesson{padding:18px}.figure figcaption{padding:10px 14px}.table-box th,.table-box td{padding:10px 12px}}
+  </style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav" aria-label="頁面導覽"><div class="course">資料視覺化課程 · FDV CH. 15 / 17</div><div class="navlinks"><a href="#example">案例</a><a href="#workflow">AI 工作流程</a><a href="#data">資料</a></div></nav></header>
+<main class="wrap">
+  <div class="hero" id="example"><p class="eyebrow">地理資料視覺化 × 生成式 AI</p><h1>如果大樓面積代表<br>學生人數，校園會變成什麼樣？</h1><p class="lead">以國立臺北大學三峽校區為例，把 OpenStreetMap 的真實建築輪廓轉換為非連續變形地圖（non-contiguous cartogram）。</p><div class="facts"><span><strong>6</strong>座大樓</span><span><strong>7</strong>個學院</span><span><strong>7,846</strong>位日間學制學生</span></div></div>
+  <figure class="figure"><img src="assets/ntpu_student_cartogram.png" alt="左圖為六座學院的實際建築輪廓；右圖為保持位置與形狀、按學生人數縮放的變形地圖。商學大樓變大，電資與人文大樓縮小。" width="1900" height="1120"><figcaption>左：建築物的真實地理面積。右：學生人數所編碼的圖形面積。兩圖使用相同色彩與地理參照，右圖並非實際校舍大小。© OpenStreetMap contributors</figcaption></figure>
+  <section id="workflow"><div class="section-head"><span class="section-tag">Workflow</span><h2>用兩個 Prompt 完成這個例子</h2></div><p>先取得真實的空間圖徵並核對其身分，再把學生人數與圖徵連接，最後改變圖形面積的編碼方式。</p><div class="flow" aria-label="工作流程"><span>下載建築輪廓</span><i aria-hidden="true">→</i><span>確認大樓身分</span><i aria-hidden="true">→</i><span>彙整學生人數</span><i aria-hidden="true">→</i><span>縮放多邊形</span></div>
+    <div class="grid">
+      <article class="lesson"><h3>第一步｜從 OSM 取得建築圖徵</h3><p>使用官方校園地圖確認目標，取得完整的 Polygon 或 MultiPolygon，以及對應的 OSM 識別碼。</p><p><a href="https://www.openstreetmap.org/relation/10958940" target="_blank" rel="noopener noreferrer">在 OpenStreetMap 查看臺北大學三峽校區</a></p><details class="prompt"><summary><span class="chev" aria-hidden="true"></span>Prompt 1：下載與核對圖徵</summary><div class="prompt-body"><pre class="prompt-text">從 OpenStreetMap 下載國立臺北大學三峽校區各學院大樓的實際建築圖徵。
+
+1. 依官方校園地圖確認目標大樓及校區範圍，請我確認清單。
+2. 使用 OSM API 或 Overpass 下載完整多邊形，保留 OSM ID 與名稱。
+3. 繪製校區地圖，以不同顏色標示各學院大樓，請我確認辨識結果。
+4. 驗證幾何及重複值，匯出 EPSG:4326 GeoJSON；保留來源及授權資訊。
+
+不要猜測名稱或自行生成建築輪廓。</pre><button type="button" class="copy">複製 Prompt</button><span class="copy-status" role="status"></span></div></details></article>
+      <article class="lesson"><h3>第二步｜讓建築面積代表學生人數</h3><p>以相同的地理圖徵為基礎，用官方日間學制學生數重新決定每棟大樓的圖形面積。</p><details class="prompt"><summary><span class="chev" aria-hidden="true"></span>Prompt 2：製作變形地圖</summary><div class="prompt-body"><pre class="prompt-text">查找臺北大學各學院最新可取得的日間學士、碩士與博士班學生人數，核對官方總數。
+
+1. 將各學院人數與上一階段的建築圖徵連接；共用大樓的人數加總。
+2. 將圖徵投影至公尺座標系統，計算真實面積。
+3. 保留建築形狀與中心位置，等比例縮放，使新面積與學生人數成正比。
+4. 並排繪製原始地圖與變形地圖，標註人數、資料年份及來源，檢查圖形有無重疊。</pre><button type="button" class="copy">複製 Prompt</button><span class="copy-status" role="status"></span></div></details></article>
+    </div>
+    <figure class="figure" style="margin-top:24px"><img src="assets/ntpu_building_map_review.png" alt="OpenStreetMap 實際建築輪廓，六座學院大樓分別以不同色彩標示，其他校區建築為灰色。" width="1500" height="1150" loading="lazy"><figcaption>第一步成果：從 OSM 取得 32 個校區建築物圖徵，依官方資料辨識六座目標大樓。</figcaption></figure>
+  </section>
+  <section id="principle"><div class="section-head"><span class="section-tag">Principle</span><h2>為什麼不是直接把長度乘上人數？</h2></div><p>因為讀者看到的是多邊形的面積。當寬和高同時放大 2 倍，面積會變成 4 倍。若要讓圖形面積正確反映學生數，就必須對面積比例開平方根。</p><div class="formula"><strong>等比例縮放的計算方式</strong><div class="equation">縮放倍率 = √（目標面積 ÷ 原始面積）</div><p style="margin:0">其中，目標面積 = 每位學生對應的共同面積 × 學生人數。本例維持六棟大樓的總圖形面積不變。</p></div><p><strong>讀圖練習：</strong>右圖中商學大樓為何變大，而音律電資大樓變小？這是否代表商學院的實際校舍面積不足？</p><details class="prompt"><summary><span class="chev" aria-hidden="true"></span>查看解答</summary><div class="prompt-body"><p>商學院的學生人數占比高於其建築面積占比，電機資訊學院則相反。這僅是兩種面積編碼的比較，不足以判斷校舍是否不足；還需考量樓層、使用方式及實際教學空間等資料。</p></div></details></section>
+  <section id="data"><div class="section-head"><span class="section-tag">Data</span><h2>114 學年度各學院學生人數</h2></div><p>僅包含日間學士、碩士與博士班，合計 7,846 人；不包含進修學士班及碩士在職專班。</p><div class="table-box"><table><thead><tr><th scope="col">學院</th><th scope="col">學士班</th><th scope="col">碩士班</th><th scope="col">博士班</th><th scope="col">合計</th></tr></thead><tbody>
+    <tr><td><span class="swatch" style="background:#0072B2"></span>商學院</td><td>1,812</td><td>403</td><td>96</td><td>2,311</td></tr>
+    <tr><td><span class="swatch" style="background:#009E73"></span>公共事務學院</td><td>1,248</td><td>253</td><td>67</td><td>1,568</td></tr>
+    <tr><td><span class="swatch" style="background:#D55E00"></span>法律學院</td><td>857</td><td>278</td><td>33</td><td>1,168</td></tr>
+    <tr><td><span class="swatch" style="background:#CC79A7"></span>社會科學學院</td><td>943</td><td>205</td><td>3</td><td>1,151</td></tr>
+    <tr><td><span class="swatch" style="background:#56B4E9"></span>電機資訊學院</td><td>567</td><td>174</td><td>16</td><td>757</td></tr>
+    <tr><td><span class="swatch" style="background:#E69F00"></span>人文學院</td><td>617</td><td>89</td><td>0</td><td>706</td></tr>
+    <tr><td><span class="swatch" style="background:#CC79A7"></span>永續創新國際學院</td><td>73</td><td>112</td><td>0</td><td>185</td></tr>
+    <tr class="total"><td>合計</td><td>6,117</td><td>1,514</td><td>215</td><td>7,846</td></tr>
+  </tbody></table></div><p class="note">永續創新國際學院院辦位於社會科學大樓，圖中以兩院合計 1,336 人代表該大樓；不表示所有學生的實際上課地點。</p><div class="downloads" aria-label="下載教材"><a href="assets/ntpu_college_buildings_review.geojson" download>建築 GeoJSON</a><a href="assets/college_students_114.csv" download>學生人數 CSV</a><a href="assets/ntpu_student_cartogram.png" download>變形地圖 PNG</a><a href="assets/ntpu_student_cartogram.svg" download>變形地圖 SVG</a></div></section>
+</main>
+<footer><div class="wrap"><p>資料來源及延伸閱讀</p><div class="sources"><a href="https://data.gov.tw/dataset/9622">教育部各校科系別學生數</a><a href="https://sfai.ntpu.edu.tw/web/about/data.jsp?cp_id=CP1603450999104">臺北大學校務資料</a><a href="https://www.openstreetmap.org/">OpenStreetMap 官網</a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a><a href="https://clauswilke.com/dataviz/geospatial-data.html">FDV Chapter 15</a><a href="https://clauswilke.com/dataviz/proportional-ink.html">FDV Chapter 17</a></div></div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const area=button.closest('.prompt-body'),value=area.querySelector('.prompt-text').textContent.trim(),status=area.querySelector('.copy-status');try{await navigator.clipboard.writeText(value)}catch{const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok){status.textContent='請選取上方文字並複製。';return}}status.textContent='已複製';button.textContent='已複製';setTimeout(()=>{status.textContent='';button.textContent='複製 Prompt'},2000)}));
+</script>
+</body>
+</html>
