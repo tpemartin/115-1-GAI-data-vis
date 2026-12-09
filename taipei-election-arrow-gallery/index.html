@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺北市長選舉箭頭圖｜視覺化展示</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f2f5f6; color: #172830; font: 16px/1.65 system-ui,sans-serif }
+  main { max-width: 1400px; margin: auto; padding: clamp(16px,4vw,56px) }
+  header { margin-bottom: 26px }
+  h1 { font-size: clamp(1.8rem,4vw,3rem); line-height: 1.2; margin: 0 }
+  header p { margin: 8px 0 0; color: #495a62 }
+  .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+  section { background: white; border: 1px solid #d5dee2; border-radius: 12px; padding: 16px; min-width: 0 }
+  h2 { font-size: 1.25rem; margin: 0 0 6px }
+  iframe { display: block; width: 100%; height: 650px; border: 0 }
+  .prompt { border-top: 1px solid #d5dee2; margin-top: 12px; padding-top: 12px }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+  h3 { margin: 0; font-size: 1rem }
+  button { font: inherit; background: #edf3f5; color: inherit; border: 1px solid #c5d4db; border-radius: 6px; padding: 4px 9px; cursor: pointer }
+  .prompt p { margin: 8px 0 }
+  @media(max-width:900px) { .grid { grid-template-columns: 1fr } }
+  @media(max-width:570px) { section { padding: 10px } iframe { height: 820px } }
+</style>
+<main>
+  <header><h1>臺北市長選舉箭頭圖</h1><p>比較臺北市 456 里的箭頭圖與黑白底圖版本，並查看各自的提示詞。</p></header>
+  <div class="grid">
+    <section>
+      <h2>純箭頭圖</h2>
+      <iframe src="toner.html?embed&view=arrows" title="臺北市 456 里純箭頭圖"></iframe>
+      <div class="prompt">
+        <div class="bar"><h3>提示詞</h3><button type="button">複製提示詞</button></div>
+        <div class="prompt-text"><p>用臺北市長選舉資料畫一張箭頭圖。每里一支箭頭，依各里的地理位置排列。圖中只顯示箭頭與圖例。</p>
+        <ul><li>顏色：蔣萬安勝用藍色，沈伯洋勝用綠色。兩人的得票差除以該里有效票數，比例越大，顏色越深；0% 接近白色。</li>
+        <li>方向：以向右為 0°、向上為 90°、向左為 180°。蔣萬安的得票率由 100% 到 0% 對應這個角度範圍，沈伯洋則由 0% 到 100%。</li>
+        <li>形狀：箭頭等長，底寬與該里有效票數成正比，每支箭頭加白色細外框。</li></ul></div>
+      </div>
+    </section>
+    <section>
+      <h2>Stamen Toner Lite 黑白底圖</h2>
+      <iframe src="toner.html?embed" title="臺北市 456 里箭頭疊上 Stamen Toner Lite 底圖"></iframe>
+      <div class="prompt">
+        <div class="bar"><h3>提示詞</h3><button type="button">複製提示詞</button></div>
+        <div class="prompt-text"><p>將上一張臺北市長選舉箭頭圖疊在 Stadia Maps 的 Stamen Toner Lite（`stamen_toner_lite`）黑白底圖上。每里一支箭頭，放在該里的地理位置。保留箭頭的方向、底寬、藍綠色階、白色細外框與圖例。地圖初始畫面顯示臺北市全境，右下角標示底圖來源。</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  for (const button of document.querySelectorAll('.prompt button')) {
+    button.addEventListener('click', async () => {
+      const prompt = button.closest('.prompt').querySelector('.prompt-text');
+      try {
+        await navigator.clipboard.writeText(prompt.innerText);
+        button.textContent = '已複製';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = '已選取提示詞';
+      }
+    });
+  }
+</script>
+</html>
