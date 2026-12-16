@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "name": "real data schema and complete coverage",
+      "pass": true
+    },
+    {
+      "name": "default controls and all components",
+      "pass": true
+    },
+    {
+      "name": "fixture ratios, share, IQR, SD, residual and threshold",
+      "pass": true
+    },
+    {
+      "name": "STL log recomposition and complete-series z",
+      "pass": true
+    },
+    {
+      "name": "first MoM missing; calendar offsets across years",
+      "pass": true
+    },
+    {
+      "name": "all chart origins select/toggle, preserve share and context",
+      "pass": true
+    },
+    {
+      "name": "OBS only updates A views",
+      "pass": true
+    },
+    {
+      "name": "BASE leaves original B1 and other views unchanged",
+      "pass": true
+    },
+    {
+      "name": "rebased B1 responds to BASE",
+      "pass": true
+    },
+    {
+      "name": "PERIOD corrects base, keeps OBS, retains z values",
+      "pass": true
+    },
+    {
+      "name": "partial year marks amplitude unavailable",
+      "pass": true
+    },
+    {
+      "name": "local toggles isolate target",
+      "pass": true
+    },
+    {
+      "name": "reset restores all defaults",
+      "pass": true
+    },
+    {
+      "name": "keyboard targets and no page overflow",
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "viewport": [
+    390,
+    844
+  ],
+  "latest": {
+    "date": "2026-10",
+    "code": "F",
+    "name": "食物類",
+    "cpi": 121.15,
+    "yoy": 2.05,
+    "T": 4.787024694895082,
+    "S": 0.010132470148385048,
+    "E": -0.00012771778093156883,
+    "z": -0.2105311501697975
+  },
+  "missing": null
+}

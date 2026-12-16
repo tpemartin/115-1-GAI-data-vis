@@ -1,0 +1,5 @@
+Rows: 3154
+Months: 166
+Range: 2013-01-01 2026-10-01
+Maximum official YoY rounding difference (pp): 0.0049999999999919
+R: R version 4.4.2 (2024-10-31)
