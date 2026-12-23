@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>原文｜謝采珊</title><style>
+:root{--ink:#243a36;--muted:#64756f;--line:#d5dfd7;--paper:#fffefa;--accent:#255c4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f0f3ee;color:var(--ink);font:16px/1.95 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#9b542f}main{max-width:1020px;margin:auto;padding:32px 28px 70px}header{margin-bottom:30px}h1{font-size:30px;line-height:1.5;letter-spacing:.02em}h2{font-size:23px;line-height:1.6;margin-top:34px}h3{font-size:19px;line-height:1.65}p{margin:18px 0}img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:5px}blockquote{border-left:3px solid #96b2a1;margin:18px 0;padding:3px 20px;color:#566b60;background:#f3f6ef}table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper)}th,td{text-align:left;border-bottom:1px solid var(--line);padding:14px 12px;vertical-align:top}th{background:#e7eee4;font-weight:600}td p{margin:0}code{overflow-wrap:anywhere;background:#edf1ea;padding:1px 4px}pre{white-space:pre-wrap;overflow-wrap:anywhere}small,.meta{color:var(--muted);font-size:13px}.label{font-size:12px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.notice{background:#e4ecdf;border:1px solid #cfdac9;padding:15px 19px;border-radius:8px;font-size:14px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}.tools a,.pill{display:inline-block;padding:5px 12px;border:1px solid #b9cbbb;border-radius:20px;text-decoration:none;font-size:13px;background:var(--paper)}.story{padding:26px 34px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.story>h1{margin-top:6px}.groups{display:flex;gap:12px;margin:23px 0}.rowname{font-size:16px;font-weight:600}.links a{white-space:nowrap;display:inline-block;margin-right:12px}.group{scroll-margin-top:22px}.wide{max-width:1660px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.columns .story{padding:24px 28px;min-width:0}.columns h1{font-size:25px}.col-label{padding:7px 13px;background:#dfe8dc;border-radius:5px;font-weight:600;margin-bottom:15px}.changes{margin-top:38px}.changes td{width:33.333%;overflow-wrap:anywhere}.changes blockquote{margin:0}.changes table{table-layout:fixed}footer{margin-top:35px;font-size:13px;color:var(--muted)}.tablewrap{overflow:auto}button{font:inherit;font-size:13px;border:1px solid #afc4b3;background:white;border-radius:20px;padding:6px 13px;cursor:pointer}.filter{display:flex;gap:10px;align-items:center;margin:16px 0}.filter input{flex:1;min-width:120px;max-width:370px;padding:9px 13px;font:inherit;border:1px solid #b7c9bb;border-radius:7px;background:var(--paper)}.count{font-size:13px;color:var(--muted)}
+@media(max-width:850px){.columns{grid-template-columns:1fr}main{padding:22px 15px}.story,.columns .story{padding:20px 21px}h1{font-size:25px}.changes table{table-layout:auto}.changes th,.changes td{min-width:230px}th,td{padding:11px 9px}.index-table th:first-child,.index-table td:first-child{min-width:112px}}@media print{body{background:white}.tools,.filter{display:none}main,.wide{max-width:none;padding:0}.story{border:0;padding:0}a{color:inherit}.columns{display:block}.columns>section{break-before:page}table{font-size:11px}}
+</style></head><body><main><header><div class="label">作業6 / 修改前</div><p>原作者：711461132 謝采珊</p><p class="meta">閱讀頁省略Medium介面、頭像與網站時間提示；原稿閱讀版Markdown只調整介面與連結，正文未改寫。原文的用語與數字未校訂。</p></header><div class="tools"><a href="../index.html#group-1">← 回到對照目錄</a><a href="../comparisons/02-711461132-%E8%AC%9D%E9%87%87%E7%8F%8A.html">並排閱讀</a><a href="../original-markdown/02-711461132-%E8%AC%9D%E9%87%87%E7%8F%8A.md">原文閱讀版Markdown</a></div><article class="story"><h1>一個看起來沒變的數字，底下有兩股力量在拉扯</h1>
+<p>有些數字安靜，不是因為沒事發生，而是因為兩邊用力一樣大。</p>
+<h3>先認識這個數字</h3>
+<p>我研究的是台股加權指數 1987 年 1 月 7 日到 2026 年 10 月 30 日的每日收盤，用的指標叫符號熵。</p>
+<p>算法是這樣：每天只記一件事，漲了記 1，沒漲記 0。在過去 v 個交易日的視窗裡，數連續 k 天的漲跌型態各出現幾次，算出 Shannon 熵，再標準化到 0 到 1 之間。型態出現得越平均，熵越接近 1；越有規律，熵越低。</p>
+<p>崩跌日指的是日對數報酬低於全樣本第 1 百分位（−4.85%）的日子。在我的主設定（v = 240、k = 5）下，崩跌日前一天的熵，看起來和平常差不多。如果只看這一層，故事到這裡就結束了。但我想知道，熵到底是由什麼組成的。</p>
+<h3>第一股力量：漲跌比例</h3>
+<p>熵裡藏著一個很單純的東西：過去 v 天裡，上漲的日子占多少，我叫它 p。</p>
+<p>只用 p 也能算出一個熵，記作 h(p)。漲跌各半時，h(p) 等於 1；越偏向一邊，就越低。它是一條倒 U 形的曲線，頂點在 p = 0.5。</p>
+<p><img alt="" src="../assets/711461132-1.webp"/></p>
+<p>把每一天的熵和 p 畫在一起，點幾乎都貼在 h(p) 曲線底下。在主設定裡，h(p) 可以解釋熵變異的 62%；16 組設定裡，這個比例落在 0.39 到 0.90 之間，k 越大越低。</p>
+<p>也就是說，熵的高低，大部分只是在反映「最近漲的日子多不多」。</p>
+<p>這也解釋了一個容易誤讀的地方：熵和 p 的線性相關都是負的，介於 −0.25 和 −0.64 之間。p 的中位數是 0.53，大多時候落在 0.5 右邊，上漲日越多、離 0.5 越遠，熵就越低。看相關係數會以為是直線，畫出來才知道是一條彎曲的線。</p>
+<h3>第二股力量：型態結構</h3>
+<p>熵和 h(p) 之間的距離，h(p) − H，是扣掉漲跌比例之後剩下的部分：型態本身有多不隨機。在主設定裡，熵每一天都在 h(p) 之下，平均差 0.018。</p>
+<p>現在把兩股力量分開，回頭看崩跌日的前一天。</p>
+<p><img alt="" src="../assets/711461132-2.webp"/></p>
+<p>在主設定下，崩跌日前一天的上漲比例中位數是 0.48，其他日子是 0.53。崩跌前漲的日子比較少，p 反而更靠近 0.5，h(p) 因此偏高，把熵往上推。</p>
+<p>同時，扣掉漲跌比例之後，崩跌前的型態比較不隨機，型態結構把熵往下拉。</p>
+<p>在視窗 240 天以上的 12 組設定裡，這個畫面都一樣：h(p) 的百分位落在 0.56 到 0.76，型態結構落在 0.67 到 0.80，兩者都高於 0.50。但它們對熵的作用方向相反，加在一起，實際的熵就停在 0.46 到 0.57，看起來跟平常沒兩樣。</p>
+<p>那個安靜的數字，其實是兩股力量拉平的結果。</p>
+<h3>不一樣的那一列</h3>
+<p>視窗 100 天的四組不一樣。崩跌前 h(p) 的百分位是 0.39，型態結構落在 0.47 到 0.54，接近平常。這一列的熵偏低，靠的是漲跌比例，不是型態。</p>
+<p>同一批崩跌日，為什麼短視窗和長視窗算出的 h(p) 方向相反？關鍵在於 h(p) 只看 p 離 0.5 多遠，不看往哪邊偏。平常日子的 p 大多落在 0.53 附近。崩跌前，兩種視窗看到的都是漲的日子變少，但長視窗還混著更早之前上漲的日子，p 只被拉回 0.5 附近，h(p) 反而變高；短視窗比較貼近最近的下跌，p 被推過 0.5、離得更遠，中位距離是 0.07，h(p) 就變低。同一個崩跌日，短視窗的 p 有 66% 的時候比長視窗低。</p>
+<p>還有一件事要說清楚：熵和 h(p) 的差距裡也包含估計誤差，k 越大、v 越小，誤差越大。我比的是崩跌日在同一組設定裡的相對位置，但這不代表誤差完全被排除了。</p>
+<h3>我帶走的事</h3>
+<p>一個指標沒有動，不一定代表底下沒有東西在動。</p>
+<p>這次把熵拆開，我才看到它裡面同時裝著「漲跌比例」和「型態結構」，而在崩跌前，這兩者往相反的方向走。如果我只看熵本身，就會錯過這場拉扯。</p>
+<p>資料來源：Goodinfo!台灣股市資訊網（1987–1998）、臺灣證券交易所（1999–2026）；TAIEX 日收盤 1987–01–07 至 2026–10–30，作者計算。</p>
+</article><div class="tools"><a href="../index.html#group-1">← 回到對照目錄</a><a href="../comparisons/02-711461132-%E8%AC%9D%E9%87%87%E7%8F%8A.html">並排閱讀</a><a href="../original-markdown/02-711461132-%E8%AC%9D%E9%87%87%E7%8F%8A.md">原文閱讀版Markdown</a></div></main></body></html>
